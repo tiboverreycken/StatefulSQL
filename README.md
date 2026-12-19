@@ -54,8 +54,7 @@ For a class you can't annotate, call `DatabaseSingleton.addClassFlush(SomeClass.
 ## Rules
 
 - **Use the stored object**, so the one returned by `createRow` or `get`. The object you passed in is not tracked.
-- **Change objects through their methods.** Writing a field from outside (`account.balance = 5`) is not stored.
-  Classes and methods can't be `final`.
+- **Change objects through their methods**, never through their fields (see [Limitations](#limitations)).
 - Annotate every class of an inheritance chain, `@ClassFlush` is not inherited.
 - Declare collection attributes as `List`, `Map` or an array. With `@ClassFlush` elements, changes to the collection
   are stored directly. With other elements (`List<Integer>`), only changes made inside a method of the class are stored.
@@ -64,7 +63,52 @@ For a class you can't annotate, call `DatabaseSingleton.addClassFlush(SomeClass.
 - The table name is the simple class name, so it must be unique and can't be an SQL keyword (`User`, `Order`).
 - Removing an object does not remove the objects it points to.
 - 2 stored objects are `equals` when they are the same row, your own `equals` is only used to compare with an object that is not stored.
-- Not thread safe, use it from 1 thread.
+
+## Limitations
+
+### Fields can't be accessed directly
+
+Only method calls are tracked, Java has no way to intercept a field. So keep fields `private`, and use getters and setters:
+
+```java
+account.balance = 5;             // NOT stored
+int balance = account.balance;   // wrong: an old value, or 0
+account.setBalance(5);           // correct
+```
+
+This also applies:
+- **Inside the class itself, for another object**: use `other.getBalance()` instead of `other.balance`. Using your own fields is fine.
+- **To libraries that read fields with reflection**, such as Gson, and to the values shown in a debugger.
+
+### Changes after a method has ended are lost
+
+A change is stored when the method returns. A lambda that runs later must call a method on the stored object:
+
+```java
+public void payLater() { scheduler.run(() -> balance += 10); }   // NOT stored
+
+scheduler.run(() -> account.deposit(10));                        // correct
+```
+
+### Classes and attributes
+
+- Classes can't be `final`, a `record` or a non-static inner class. Changes made in a `final` method are lost.
+- `Set`, enums, dates, `BigDecimal` and `Object` attributes need a [custom serializer](#custom-types), just like the elements of a `List<Long>`.
+- All elements of a list without `@ClassFlush` must have the same type, so no `List<Object>` with a number and a text.
+- Lists of lists can't contain `@ClassFlush` objects.
+- A class can't have a field with the same name as a field of its parent class.
+- `static` fields are not restored after a restart.
+- Compare stored objects with `equals`, not `==`: each `get` returns a new object. For the type use `instanceof`, not `getClass()`.
+
+### Database
+
+- Only PostgreSQL is supported.
+- Every method call on a stored object takes about 5 database queries, even a getter. Avoid it in large loops.
+- There are no transactions: when a method throws an exception, the changes made before it are still stored.
+- Not thread safe, and only 1 application can use the same data at a time.
+- A lost connection is not restored automatically. Call `DatabaseSingleton.clear()`, connect again, and register your
+  custom serializers again. Existing collections and objects keep working.
+- Removed objects stay in memory until the application stops or `clear()` is called.
 
 ## Custom types
 
