@@ -1,6 +1,6 @@
-package com.klanting.statefulsql;
+package com.tverreycken.statefulsql;
 
-import com.klanting.statefulsql.defaultSerializers.*;
+import com.tverreycken.statefulsql.defaultSerializers.*;
 
 import java.util.ArrayList;
 import java.util.List;

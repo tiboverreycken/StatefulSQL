@@ -1,8 +1,8 @@
-package com.klanting.statefulsql.defaultSerializers;
+package com.tverreycken.statefulsql.defaultSerializers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.klanting.statefulsql.DatabaseSingleton;
-import com.klanting.statefulsql.SQLSerializer;
+import com.tverreycken.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.SQLSerializer;
 
 import java.util.HashMap;
 import java.util.Map;

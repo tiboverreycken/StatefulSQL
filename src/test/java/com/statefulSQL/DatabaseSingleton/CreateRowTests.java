@@ -1,6 +1,6 @@
 package com.statefulSQL.DatabaseSingleton;
 
-import com.klanting.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.DatabaseSingleton;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

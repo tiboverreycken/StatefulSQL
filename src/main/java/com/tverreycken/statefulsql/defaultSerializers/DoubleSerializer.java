@@ -1,6 +1,6 @@
-package com.klanting.statefulsql.defaultSerializers;
+package com.tverreycken.statefulsql.defaultSerializers;
 
-import com.klanting.statefulsql.SQLSerializer;
+import com.tverreycken.statefulsql.SQLSerializer;
 
 public class DoubleSerializer extends SQLSerializer<Double> {
     public DoubleSerializer(Class type) {

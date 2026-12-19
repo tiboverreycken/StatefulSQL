@@ -1,7 +1,7 @@
-package com.klanting.statefulsql.defaultSerializers;
+package com.tverreycken.statefulsql.defaultSerializers;
 
-import com.klanting.statefulsql.DatabaseSingleton;
-import com.klanting.statefulsql.SQLSerializer;
+import com.tverreycken.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.SQLSerializer;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;

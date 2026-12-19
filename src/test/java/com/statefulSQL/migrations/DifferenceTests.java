@@ -1,8 +1,8 @@
 package com.statefulSQL.migrations;
 
-import com.klanting.statefulsql.ClassFlush;
-import com.klanting.statefulsql.DatabaseSingleton;
-import com.klanting.statefulsql.migration.MigrationManager;
+import com.tverreycken.statefulsql.ClassFlush;
+import com.tverreycken.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.migration.MigrationManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

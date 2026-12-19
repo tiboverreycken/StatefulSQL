@@ -1,6 +1,6 @@
-package com.klanting.statefulsql.access;
+package com.tverreycken.statefulsql.access;
 
-import com.klanting.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.DatabaseSingleton;
 import net.bytebuddy.implementation.bind.annotation.*;
 
 import java.lang.reflect.Field;

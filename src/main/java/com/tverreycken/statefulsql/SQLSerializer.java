@@ -1,4 +1,4 @@
-package com.klanting.statefulsql;
+package com.tverreycken.statefulsql;
 
 
 public abstract class SQLSerializer<T> {

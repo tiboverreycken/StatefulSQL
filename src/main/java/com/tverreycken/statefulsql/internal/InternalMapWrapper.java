@@ -1,6 +1,6 @@
-package com.klanting.statefulsql.internal;
+package com.tverreycken.statefulsql.internal;
 
-import com.klanting.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.DatabaseSingleton;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

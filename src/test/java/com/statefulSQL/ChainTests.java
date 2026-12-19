@@ -1,8 +1,8 @@
 package com.statefulSQL;
 
-import com.klanting.statefulsql.ClassFlush;
-import com.klanting.statefulsql.DatabaseSingleton;
-import com.klanting.statefulsql.access.MapDict;
+import com.tverreycken.statefulsql.ClassFlush;
+import com.tverreycken.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.access.MapDict;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

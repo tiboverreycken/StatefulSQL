@@ -4,7 +4,7 @@ Change a Java object, and the change is stored in PostgreSQL automatically.
 
 ```xml
 <dependency>
-    <groupId>com.klanting</groupId>
+    <groupId>io.github.tiboverreycken</groupId>
     <artifactId>statefulsql</artifactId>
     <version>1.0.0</version>
 </dependency>
@@ -103,3 +103,14 @@ Migrationv10v11.migrate(connection);
 - Pass your own template as 4th argument to fit your project: `%1$s` class name, `%2$s` from, `%3$s` to, `%4$s` SQL.
 
 To only inspect the differences of 1 class, use `getMigrationManager()` with `getToAdd`, `getToRemove` or `getToRetype`.
+
+## Releasing
+
+Raise the `<version>` in `pom.xml`, commit, push, and run:
+
+```bash
+./deploy.sh            # test, build, sign and publish to Maven Central
+./deploy.sh --dry-run  # the same, without publishing
+```
+
+A published version can never be changed or removed.

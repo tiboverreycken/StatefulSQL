@@ -1,6 +1,6 @@
 package com.statefulSQL.contract;
 
-import com.klanting.statefulsql.ClassFlush;
+import com.tverreycken.statefulsql.ClassFlush;
 
 @ClassFlush
 class Item {

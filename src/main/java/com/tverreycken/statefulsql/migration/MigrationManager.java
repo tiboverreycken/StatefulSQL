@@ -1,6 +1,6 @@
-package com.klanting.statefulsql.migration;
+package com.tverreycken.statefulsql.migration;
 
-import com.klanting.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.DatabaseSingleton;
 
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
 
-import static com.klanting.statefulsql.DatabaseSingleton.getTableName;
+import static com.tverreycken.statefulsql.DatabaseSingleton.getTableName;
 
 public class MigrationManager {
 

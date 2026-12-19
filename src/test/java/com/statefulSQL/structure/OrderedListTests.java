@@ -1,10 +1,10 @@
 package com.statefulSQL.structure;
 
 
-import com.klanting.statefulsql.ClassFlush;
-import com.klanting.statefulsql.DatabaseSingleton;
-import com.klanting.statefulsql.SQLSerializer;
-import com.klanting.statefulsql.access.OrderedList;
+import com.tverreycken.statefulsql.ClassFlush;
+import com.tverreycken.statefulsql.DatabaseSingleton;
+import com.tverreycken.statefulsql.SQLSerializer;
+import com.tverreycken.statefulsql.access.OrderedList;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

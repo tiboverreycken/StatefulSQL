@@ -1,4 +1,4 @@
-package com.klanting.statefulsql.access;
+package com.tverreycken.statefulsql.access;
 
 
 public interface AccessPoint<T> {

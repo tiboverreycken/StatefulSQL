@@ -1,11 +1,11 @@
-package com.klanting.statefulsql;
+package com.tverreycken.statefulsql;
 
-import com.klanting.statefulsql.access.InterceptorWrap;
-import com.klanting.statefulsql.access.UuidFunction;
-import com.klanting.statefulsql.defaultSerializers.*;
-import com.klanting.statefulsql.internal.InternalListWrapper;
-import com.klanting.statefulsql.internal.InternalMapWrapper;
-import com.klanting.statefulsql.migration.MigrationManager;
+import com.tverreycken.statefulsql.access.InterceptorWrap;
+import com.tverreycken.statefulsql.access.UuidFunction;
+import com.tverreycken.statefulsql.defaultSerializers.*;
+import com.tverreycken.statefulsql.internal.InternalListWrapper;
+import com.tverreycken.statefulsql.internal.InternalMapWrapper;
+import com.tverreycken.statefulsql.migration.MigrationManager;
 import net.bytebuddy.ByteBuddy;
 import net.bytebuddy.description.NamedElement;
 import net.bytebuddy.dynamic.DynamicType;
@@ -18,6 +18,7 @@ import org.objenesis.Objenesis;
 import org.objenesis.ObjenesisStd;
 import org.jetbrains.annotations.NotNull;
 
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.*;
 import java.lang.reflect.Array;
 import java.nio.file.Path;
@@ -74,6 +75,17 @@ public class DatabaseSingleton {
     * */
     private static final Map<List<Object>, Class<?>> buddies = new HashMap<>();
 
+    private static MethodHandles.Lookup getLookup(Class<?> clazz){
+        /*
+        * Gives access to the package of clazz, the only way to add a class there that also works on Java 24+
+        * */
+        try {
+            return MethodHandles.privateLookupIn(clazz, MethodHandles.lookup());
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     private static synchronized <T> Class<?> getBuddy(Class<?> clazz, ElementMatcher.Junction<NamedElement> methods){
         /*
         * Method to construct the ByteBuddy that will intercept the defined methods
@@ -90,7 +102,7 @@ public class DatabaseSingleton {
                 .method(methods)
                 .intercept(MethodDelegation.to(new InterceptorWrap<T>()))
                 .make()
-                .load(clazz.getClassLoader(), ClassLoadingStrategy.Default.INJECTION)
+                .load(clazz.getClassLoader(), ClassLoadingStrategy.UsingLookup.of(getLookup(clazz)))
                 .getLoaded();
 
         buddies.put(List.of(clazz, methods), dynamicType);
